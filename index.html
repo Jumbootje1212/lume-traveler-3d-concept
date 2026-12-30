@@ -15,73 +15,34 @@
     h1 { margin: 0 0 clamp(16px, 2.4vh, 26px); font-weight: 580; font-size: clamp(20px, 2.1vw, 29px); line-height: 1.15; letter-spacing: -.035em; }
     h1 span { color: #aeafb4; font-weight: 400; }
     h1 span::before { content: "/"; margin-inline: .5em; color: #606268; font-weight: 300; }
-    .screen { position: relative; border-radius: 6px; background: #050506; aspect-ratio: 16 / 9; }
-    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: inherit; }
-    button:not([hidden]) { display: flex; align-items: flex-end; justify-content: space-between; }
-    button { position: absolute; inset: 0; width: 100%; height: 100%; font: inherit; font-size: clamp(14px, 1.28vw, 17px); font-weight: 500; border: 0; border-radius: inherit; color: white; cursor: pointer; padding: clamp(16px, 2.4vw, 32px); background: linear-gradient(transparent 62%, #0009); }
-    button:focus-visible, video:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-    .play { display: flex; align-items: center; gap: .85em; text-shadow: 0 1px 5px #000b; }
-    .play svg { display: block; width: clamp(42px, 4.5vw, 58px); height: auto; filter: drop-shadow(0 1px 6px #0003); }
-    time { font-size: .86em; font-variant-numeric: tabular-nums; letter-spacing: .03em; background: #08090ac9; padding: .25em .55em; border-radius: 4px; }
     p { margin: clamp(14px, 2.2vh, 22px) 0 0; color: #a4a5aa; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.5; display: flex; align-items: center; gap: .6em; }
     p svg { width: 1.15em; height: auto; }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .play svg { transition: transform .18s ease; }
-      button:hover .play svg { transform: scale(1.07); }
-    }
     @media (max-width: 600px) {
       main { width: 100%; }
-      .screen { border-radius: 0; }
-      button:focus-visible, video:focus-visible { outline-offset: -3px; }
       h1, p { margin-inline: 5vw; }
       h1 { font-size: clamp(17px, 5.2vw, 24px); }
     }
     @media (max-height: 480px) and (orientation: landscape) {
       body { padding: 0; }
-      main { width: min(100vw, calc(100svh * 16 / 9)); }
+      main { width: min(100vw, calc((100svh - 46px) * 16 / 9)); }
       h1, p { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); overflow: hidden; }
-      .screen { border-radius: 0; }
     }
   </style>
+  <link rel="stylesheet" href="film-controls.css">
 </head>
 <body>
   <main>
     <h1>Lume Traveler<span>Ranger</span></h1>
-    <div class="screen">
-      <video aria-label="Lume Traveler Ranger, 3D-productfilm" width="1920" height="1080" playsinline controls preload="metadata" poster="poster.webp" src="lume-traveler-web.mp4">
-        <a href="lume-traveler-web.mp4">Bekijk de 3D-productfilm (MP4)</a>
+    <div class="film-player">
+      <video muted data-seconds="18" aria-label="Lume Traveler Ranger, 3D-productfilm" width="1920" height="1080" playsinline controls preload="metadata" poster="poster.webp" src="lume-traveler-web.mp4?v=quiet1">
+        <a href="lume-traveler-web.mp4?v=quiet1">Bekijk de 3D-productfilm (MP4)</a>
       </video>
-      <button type="button" aria-label="Lume Traveler Ranger afspelen, 18 seconden" hidden>
-        <span class="play">
-          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="white"/><path d="M22 18Q22 16 24 17L40 27Q41.5 28 40 29L24 39Q22 40 22 38Z" fill="#121315"/></svg>
-          Afspelen
-        </span>
-        <time datetime="PT18S">00:18</time>
-      </button>
     </div>
     <p>
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m10 1.5 7.5 4.25v8.5L10 18.5l-7.5-4.25v-8.5zM2.5 5.75l7.5 4.3 7.5-4.3M10 10v8.5"/></svg>
       3D-concept door Silas Studio
     </p>
   </main>
-  <script>
-    const film = document.querySelector('video');
-    const start = document.querySelector('button');
-    function showControls() {
-      start.hidden = true;
-      film.controls = true;
-    }
-    start.addEventListener('click', () => {
-      showControls();
-      film.focus({preventScroll: true});
-      film.play().catch(showControls);
-    });
-    film.addEventListener('play', showControls);
-    film.addEventListener('error', showControls);
-    if (!film.error && film.paused) {
-      film.controls = false;
-      start.hidden = false;
-    }
-  </script>
+  <script src="film-controls.js"></script>
 </body>
 </html>
